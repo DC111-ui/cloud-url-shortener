@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Short Link Generator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Short Link Generator</h1>
+        <p class="subtext">Generate short links for fast redirects using Darlington Chanakira's serverless URL shortener.</p>
+
+        <form id="shortenForm" class="shorten-form">
+          <label for="longUrl" class="label">Long URL</label>
+          <input id="longUrl" name="url" type="url" placeholder="https://example.com/products/12345" required />
+          <button type="submit" id="generateButton">Generate</button>
+        </form>
+
+        <div id="result" class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="card architecture">
+        <h2>Architecture</h2>
+        <pre class="diagram" aria-label="Architecture diagram">Cloudflare
+↓
+CloudFront
+↓
+S3 Static Site
+↓
+API Gateway
+↓
+Lambda
+↓
+DynamoDB</pre>
+        <p class="subtext">
+          This platform is fully serverless and designed for bursty traffic, combining managed edge delivery with
+          on-demand compute and storage.
+        </p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
